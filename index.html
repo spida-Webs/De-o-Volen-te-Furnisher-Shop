@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17261f">
+  <title>De'o Volen'te Furniture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#">De'o Volen'te</a>
+      <div class="nav-links" id="navLinks"><a href="#shop">New stock</a><a href="#sell">Sell to us</a><a href="#collection">Collections</a><a href="#about">About</a></div>
+      <div class="nav-actions"><button class="icon-btn" aria-label="Account" onclick="openModal('accountModal')">Account</button><button class="cart-pill" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy"><span class="eyebrow">New arrivals weekly</span><h1>Furniture with a story.</h1><p>Discover characterful pre-loved furniture, hand-picked new pieces and timeless design for every room. Buy online, sell your furniture, or book a collection.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">Shop new stock</a><button class="btn btn-outline" onclick="openModal('sellModal')">Sell your furniture</button></div></div>
+      <div class="hero-image" role="img" aria-label="Elegant living room furniture"></div>
+    </div>
+    <div class="trust"><div><strong>New stock weekly</strong><span>Fresh finds added every Friday</span></div><div><strong>Secure checkout</strong><span>Safe online payment</span></div><div><strong>Local delivery</strong><span>Door-to-door available</span></div><div><strong>Sell with ease</strong><span>Submit items in minutes</span></div></div>
+    <section id="shop"><div class="container">
+      <div class="section-head"><div><span class="eyebrow" style="color:#8a6427">The latest edit</span><h2>New stock</h2></div><p>One-of-a-kind pieces, carefully selected and ready for their next home.</p></div>
+      <div class="filters" id="filters"></div>
+      <div class="products" id="products"></div>
+    </div></section>
+    <div class="promo"><div class="promo-inner"><div class="promo-copy"><span class="eyebrow" style="color:#17261f">The design edit</span><h2>Bring warmth home.</h2><p>Curated neutral pieces that make a room feel settled, layered and lived in.</p><a class="btn btn-light" href="#shop">Explore the edit</a></div><div class="promo-image"></div></div></div>
+    <section class="sell" id="sell"><div class="container sell-inner"><div class="sell-image"></div><div class="sell-copy"><span class="eyebrow" style="color:#8a6427">Sell online</span><h2>Give your furniture a second life.</h2><p>Have a piece you no longer use? Send us the details and photos. Our team reviews suitable items and replies with a valuation or collection offer.</p><div class="steps"><div class="step"><b>1</b><span>Tell us about your item</span></div><div class="step"><b>2</b><span>Receive an offer</span></div><div class="step"><b>3</b><span>Arrange collection</span></div></div><button class="btn btn-primary" onclick="openModal('sellModal')">Start a sell request</button></div></div></section>
+    <section class="collection" id="collection"><div class="container collection-inner"><div class="collection-copy"><span class="eyebrow">Collection service</span><h2>We collect. You relax.</h2><p>Book a collection for furniture you have sold to us or arrange a convenient pickup slot for a large purchase. Choose a date and time that works for you.</p><button class="btn btn-primary" onclick="openModal('collectionModal')">Schedule a collection</button></div><div class="collection-image"></div></div></section>
+    <section id="about"><div class="container"><div class="section-head"><div><span class="eyebrow" style="color:#8a6427">Our story</span><h2>Good furniture deserves another home.</h2></div><p>De'o Volen'te brings together distinctive pre-loved furniture and carefully chosen new pieces. We believe a home should feel personal, not perfect.</p></div></div></section>
+    <div class="newsletter"><div class="container newsletter-inner"><h2>First look at new stock.</h2><form class="newsletter-form" onsubmit="newsletter(event)"><input type="email" required placeholder="Your email address"><button>Join the list</button></form></div></div>
+  </main>
+  <footer><div class="container"><div class="footer-grid"><div><h3>De'o Volen'te</h3><p>Distinctive furniture for considered homes. Buy, sell and collect with ease.</p></div><div><h3>Shop</h3><a href="#shop">New stock</a><a href="#shop">Living room</a><a href="#shop">Dining</a><a href="#shop">Bedroom</a></div><div><h3>Services</h3><a href="#sell">Sell your furniture</a><a href="#collection">Book collection</a><a href="#collection">Delivery</a></div><div><h3>Contact</h3><a href="mailto:hello@deovolente.co.za">hello@deovolente.co.za</a><a href="tel:+27100000000">+27 10 000 0000</a><a href="#">South Africa</a></div></div><div class="copyright">© 2026 De'o Volen'te. All rights reserved.</div></div></footer>
+  <div class="drawer" id="cartDrawer"><div class="overlay" onclick="closeCart()"></div><aside class="drawer-panel"><div class="drawer-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total" id="cartTotal"></div></aside></div>
+  <div class="modal" id="accountModal"><div class="overlay" onclick="closeModal('accountModal')"></div><div class="modal-card"><div class="modal-head"><h2>Your account</h2><button class="close" onclick="closeModal('accountModal')">×</button></div><div id="accountContent"></div></div></div>
+  <div class="modal" id="checkoutModal"><div class="overlay" onclick="closeModal('checkoutModal')"></div><div class="modal-card"><div class="modal-head"><h2>Secure checkout</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div><div id="checkoutContent"></div></div></div>
+  <div class="modal" id="sellModal"><div class="overlay" onclick="closeModal('sellModal')"></div><div class="modal-card"><div class="modal-head"><h2>Sell your furniture</h2><button class="close" onclick="closeModal('sellModal')">×</button></div><form id="sellForm" onsubmit="submitSell(event)"><div class="form-grid"><div class="field full"><label>ITEM NAME</label><input required name="item" placeholder="e.g. Oak dining table"></div><div class="field"><label>CATEGORY</label><select required name="category"><option value="">Choose category</option><option>Living room</option><option>Dining</option><option>Bedroom</option><option>Office</option><option>Outdoor</option><option>Other</option></select></div><div class="field"><label>CONDITION</label><select required name="condition"><option value="">Choose condition</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs restoration</option></select></div><div class="field full"><label>DIMENSIONS / DETAILS</label><textarea required name="details" placeholder="Measurements, age, brand, condition and any damage"></textarea></div><div class="field"><label>YOUR NAME</label><input required name="name"></div><div class="field"><label>EMAIL</label><input required type="email" name="email"></div><div class="field full"><label>PHOTO URL (OPTIONAL)</label><input type="url" name="photo" placeholder="https://..."></div></div><button class="btn btn-primary">Submit sell request</button></form></div></div>
+  <div class="modal" id="collectionModal"><div class="overlay" onclick="closeModal('collectionModal')"></div><div class="modal-card"><div class="modal-head"><h2>Schedule a collection</h2><button class="close" onclick="closeModal('collectionModal')">×</button></div><form onsubmit="submitCollection(event)"><div class="form-grid"><div class="field full"><label>COLLECTION PURPOSE</label><select required name="purpose"><option value="">Choose purpose</option><option>Collection of furniture I sold to De'o Volen'te</option><option>Pickup of an online purchase</option><option>Other furniture collection</option></select></div><div class="field"><label>DATE</label><input required type="date" name="date" id="collectionDate"></div><div class="field"><label>TIME SLOT</label><select required name="time"><option>09:00 – 11:00</option><option>11:00 – 13:00</option><option>13:00 – 15:00</option><option>15:00 – 17:00</option></select></div>  <div class="field full"><label>FULL ADDRESS</label><textarea required name="address"></textarea></div><div class="field"><label>YOUR NAME</label><input required name="name"></div><div class="field"><label>PHONE</label><input required type="tel" name="phone"></div><div class="field full"><label>EMAIL</label><input required type="email" name="email"></div></div><button class="btn btn-primary">Request collection slot</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script>
+    // Direct-file fallback: external app.js may be blocked by browser file-origin security.
+    window.openCart = window.openCart || function(){
+      const d=document.getElementById("cartDrawer");d.classList.add("open");
+      const cart=JSON.parse(localStorage.getItem("dv-prototype-cart")||"[]");
+      document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+      if(!cart.length){document.getElementById("cartItems").innerHTML='<div class="empty">Your prototype cart is empty.</div>';document.getElementById("cartTotal").innerHTML="";return}
+      document.getElementById("cartItems").innerHTML=cart.map(x=>`<div class="cart-item"><div class="cart-thumb" style="background-image:url('${x.image}')"></div><div><h4>${x.name}</h4><div>${x.price}</div><div class="qty"><button onclick="prototypeQty('${x.id}',-1)">−</button><b>${x.qty}</b><button onclick="prototypeQty('${x.id}',1)">+</button></div></div><button class="close" onclick="prototypeRemove('${x.id}')">×</button></div>`).join("");
+      document.getElementById("cartTotal").innerHTML='<div><span>Prototype cart</span><span>Local only</span></div><button class="btn btn-primary" onclick="showToast(\'Real checkout requires the Flask database and Yoco\')">Checkout requires database</button>';
+    };
+    window.closeCart = window.closeCart || function(){document.getElementById("cartDrawer").classList.remove("open")};
+    window.openModal = window.openModal || function(id){document.getElementById(id).classList.add("open");if(id==="accountModal")document.getElementById("accountContent").innerHTML='<div class="success"><b>Account dashboard</b><p>Run the Flask server to sign in, register and view customer accounts.</p></div>'};
+    window.closeModal = window.closeModal || function(id){document.getElementById(id).classList.remove("open")};
+    window.toggleMenu = window.toggleMenu || function(){document.getElementById("navLinks").classList.toggle("mobile-open")};
+    window.showToast = window.showToast || function(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)};
+    window.submitSell = window.submitSell || function(e){e.preventDefault();closeModal("sellModal");showToast("Run the Flask server to submit a sell request")};
+    window.submitCollection = window.submitCollection || function(e){e.preventDefault();closeModal("collectionModal");showToast("Run the Flask server to submit a collection request")};
+    window.newsletter = window.newsletter || function(e){e.preventDefault();e.target.reset();showToast("Run the Flask server to join the mailing list")};
+    window.renderPlaceholderProducts = function(){
+      const placeholder=[
+        {name:"Placeholder Lounge Chair",cat:"Living room",price:"R 4 290",stock:"New",image:"https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Sideboard",cat:"Living room",price:"R 7 850",stock:"Only 1",image:"https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Dining Table",cat:"Dining",price:"R 11 800",stock:"New",image:"https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Bedside Table",cat:"Bedroom",price:"R 1 950",stock:"New",image:"https://images.unsplash.com/photo-1532372320572-cda25653a694?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Floor Lamp",cat:"Decor",price:"R 1 650",stock:"New",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Coffee Table",cat:"Living room",price:"R 3 650",stock:"Only 1",image:"https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Desk",cat:"Office",price:"R 4 950",stock:"New",image:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"},
+        {name:"Placeholder Accent Chair",cat:"Living room",price:"R 3 250",stock:"Only 1",image:"https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80",desc:"Sample stock · Connect database to edit"}
+      ];
+      const filters=document.getElementById("filters"),products=document.getElementById("products");
+      if(!filters||!products)return;
+      filters.innerHTML=["All","Living room","Dining","Bedroom","Decor","Office"].map(c=>`<button class="filter ${c==="All"?"active":""}" onclick="filterPlaceholder('${c}')">${c}</button>`).join("");
+      window.placeholderProducts=placeholder;
+      window.filterPlaceholder=function(cat){document.querySelectorAll("#filters .filter").forEach(x=>x.classList.toggle("active",x.textContent===cat));renderCards(cat)};
+      function renderCards(cat){products.innerHTML=placeholder.filter(p=>cat==="All"||p.cat===cat).map(p=>`<article class="card"><span class="badge ${p.stock==="Only 1"?"gold":""}">${p.stock}</span><div class="card-image" style="background-image:url('${p.image}')"></div><div class="card-body"><h3 class="card-title">${p.name}</h3><div class="card-meta">${p.desc}</div><div class="price-row"><div class="price">${p.price}</div><button class="add-btn" onclick="placeholderCart('${p.name}')">Add to cart</button></div></div></article>`).join("")}
+      window.placeholderCart=function(name){
+        const p=window.placeholderProducts.find(x=>x.name===name);if(!p)return;
+        const cart=JSON.parse(localStorage.getItem("dv-prototype-cart")||"[]");
+        const existing=cart.find(x=>x.id===p.name);
+        if(existing)existing.qty++;else cart.push({id:p.name,name:p.name,price:p.price,image:p.image,qty:1});
+        localStorage.setItem("dv-prototype-cart",JSON.stringify(cart));
+        document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+        if(typeof window.openCart==="function")window.openCart();
+        if(typeof window.showToast==="function")window.showToast("Added to prototype cart");
+      };
+      window.prototypeQty=function(id,d){const cart=JSON.parse(localStorage.getItem("dv-prototype-cart")||"[]");const x=cart.find(x=>x.id===id);if(!x)return;x.qty+=d;if(x.qty<1)window.prototypeRemove(id);else{localStorage.setItem("dv-prototype-cart",JSON.stringify(cart));openCart()}};
+      window.prototypeRemove=function(id){let cart=JSON.parse(localStorage.getItem("dv-prototype-cart")||"[]");cart=cart.filter(x=>x.id!==id);localStorage.setItem("dv-prototype-cart",JSON.stringify(cart));openCart()};
+      renderCards("All");
+    };
+    window.renderPlaceholderProducts();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

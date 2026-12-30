@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account — De'o Volen'te</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="customer.css">
+</head>
+<body>
+  <header><nav class="container"><a class="brand" href="/">De'o Volen'te</a><div><a href="/#shop">Shop</a> · <a href="/#sell">Sell</a> · <button class="icon-btn" onclick="logout()">Sign out</button></div></nav></header>
+  <main class="container dashboard">
+    <div id="loading" class="empty">Loading your account…</div>
+    <div id="dashboard" hidden>
+      <div class="dash-head"><div><span class="eyebrow" style="color:#8a6427">My account</span><h1 id="welcome">Hello</h1></div><div><button class="btn btn-outline" style="color:#17261f;border-color:#17261f" onclick="editProfile()">Edit profile</button> <button class="btn btn-outline" style="color:#17261f;border-color:#17261f" onclick="openPassword()">Change password</button></div></div>
+      <div class="dash-tabs"><button class="active" onclick="showTab('orders',this)">Orders</button><button onclick="showTab('sells',this)">Sell requests</button><button onclick="showTab('collections',this)">Collections</button><button onclick="showTab('addresses',this)">Saved addresses</button><button onclick="showTab('wishlist',this)">Wishlist</button></div>
+      <section id="orders" class="tab-panel"></section>
+      <section id="sells" class="tab-panel" hidden></section>
+      <section id="collections" class="tab-panel" hidden></section>
+      <section id="addresses" class="tab-panel" hidden></section>
+      <section id="wishlist" class="tab-panel" hidden></section>
+    </div>
+  </main>
+  <div class="modal" id="passwordModal"><div class="overlay" onclick="closePassword()"></div><div class="modal-card"><div class="modal-head"><h2>Change password</h2><button class="close" onclick="closePassword()">×</button></div><div class="form-grid"><div class="field full"><label>CURRENT PASSWORD</label><input id="currentPassword" type="password"></div><div class="field full"><label>NEW PASSWORD (8+ CHARACTERS)</label><input id="newPassword" type="password"></div></div><button class="btn btn-primary" onclick="changePassword()">Update password</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="customer.js"></script>
+</body>
+</html>

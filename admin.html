@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — De'o Volen'te</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+  <header><nav class="container"><a class="brand" href="/">De'o Volen'te Admin</a><div><a href="/">Storefront</a> · <button class="icon-btn" onclick="logout()">Sign out</button></div></nav></header>
+  <main class="container admin">
+    <div id="login" class="login-card"><h1>Administrator sign in</h1><div class="field"><label>EMAIL</label><input id="loginEmail" type="email"></div><div class="field"><label>PASSWORD</label><input id="loginPassword" type="password"></div><button class="btn btn-primary" onclick="login()">Sign in</button></div>
+    <div id="console" hidden><div class="admin-head"><div><span class="eyebrow" style="color:#8a6427">Operations console</span><h1>Store administration</h1></div><button class="btn btn-outline" style="color:#17261f;border-color:#17261f" onclick="loadDashboard()">Refresh</button></div><div id="counts" class="counts"></div><div class="admin-tabs"><button class="active" onclick="showTab('ordersTab',this)">Orders</button><button onclick="showTab('sellTab',this)">Sell requests</button><button onclick="showTab('collectionTab',this)">Collections</button><button onclick="showTab('productTab',this)">Products</button><button onclick="showTab('userTab',this)">Users</button></div><section id="ordersTab" class="admin-panel"></section><section id="sellTab" class="admin-panel" hidden></section><section id="collectionTab" class="admin-panel" hidden></section><section id="productTab" class="admin-panel" hidden></section><section id="userTab" class="admin-panel" hidden></section></div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
